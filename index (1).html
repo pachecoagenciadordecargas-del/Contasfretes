@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contas Fretes - Contas para Fretebras e Lalamove</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+      color: white;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ffcc00;
+      text-shadow: 0 0 8px rgba(255,204,0,0.6);
+    }
+    .sales-counter {
+      text-align: center;
+      font-size: 1.3em;
+      margin: 15px 0;
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    .chat-call {
+      background: #ffcc00;
+      color: #000;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255,204,0,0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(255,204,0,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,204,0,0); }
+    }
+
+    .plans {
+      display: flex;
+      justify-content: space-around;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    .plan {
+      background: #2c2c2c;
+      padding: 20px;
+      border-radius: 10px;
+      width: 45%;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .plan h3 {
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+    .plan .price {
+      font-size: 1.4em;
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    /* Carrossel de Depoimentos */
+    .testimonials {
+      margin: 30px 0;
+    }
+    .testimonials h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #ffcc00;
+    }
+    .carousel {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .carousel-inner {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .testimonial {
+      min-width: 100%;
+      padding: 20px;
+      background: #2c2c2c;
+      text-align: center;
+      font-style: italic;
+    }
+    .testimonial .name {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+
+    /* Chat */
+    .open-chat {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ffcc00;
+      color: #000;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(0,0,0,0.7);
+      font-size: 24px;
+      z-index: 1000;
+    }
+    .chat {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 320px;
+      background: #1e1e1e;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      display: none;
+      flex-direction: column;
+      z-index: 999;
+    }
+    .chat-header {
+      background: #ffcc00;
+      color: #000;
+      padding: 12px;
+      border-radius: 12px 12px 0 0;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-chat {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: #000;
+    }
+    .chat-body {
+      padding: 12px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .message {
+      max-width: 85%;
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 10px;
+      word-wrap: break-word;
+    }
+    .bot {
+      background: #333;
+      align-self: flex-start;
+    }
+    .user {
+      background: #007bff;
+      align-self: flex-end;
+      color: white;
+    }
+
+    .chat-actions {
+      padding: 12px;
+      background: #2c2c2c;
+      border-radius: 0 0 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    .upload-btn {
+      background: #4CAF50;
+      color: white;
+    }
+    .choice-btn {
+      background: #2196F3;
+      color: white;
+    }
+    .contact-input {
+      display: flex;
+      gap: 8px;
+    }
+    .contact-input input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+    .contact-input button {
+      padding: 8px 12px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .copy-pix-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 5px;
+      font-size: 0.9em;
+    }
+
+    #comprovante-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🚛 Contas Fretes</h1>
+    <div class="sales-counter">✅ <strong>53 contas alugadas</strong></div>
+    <div>🟢 <strong>3 contas Fretebras disponíveis</strong> | 🔵 <strong>2 contas Lalamove disponíveis</strong></div>
+    <div class="chat-call">💬 <strong>COMPRE AQUI NO CHAT!</strong> — Clique no ícone 💬 no canto inferior direito!</div>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Fretebras</h3>
+        <div class="price">R$ 179,90</div>
+        <p>Valor mensal</p>
+        <p>Conta compartilhada para empresas</p>
+      </div>
+      <div class="plan">
+        <h3>Lalamove</h3>
+        <div class="price">R$ 189,90</div>
+        <p>Valor mensal</p>
+        <p>Conta para freteiro</p>
+      </div>
+    </div>
+
+    <!-- Carrossel de Depoimentos -->
+    <div class="testimonials">
+      <h2>💬 Depoimentos de Clientes</h2>
+      <div class="carousel">
+        <div class="carousel-inner" id="carousel-inner">
+          <div class="testimonial">
+            Comprei a conta Fretebras e em 10 minutos já tava rodando! Valeu demais!
+            <span class="name">— Rafael, SP</span>
+          </div>
+          <div class="testimonial">
+            Conta Lalamove funcionando perfeitamente. Já fechei 5 fretes hoje!
+            <span class="name">— Juliana, RJ</span>
+          </div>
+          <div class="testimonial">
+            Atendimento rápido e conta liberada na hora. Recomendo!
+            <span class="name">— Marcos, MG</span>
+          </div>
+          <div class="testimonial">
+            Empresa aprovou a conta compartilhada. Tudo certo com o financeiro!
+            <span class="name">— Diego, PR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="open-chat" onclick="abrirChat()">💬</div>
+
+  <div class="chat" id="chat">
+    <div class="chat-header">
+      Contas Fretes - Suporte
+      <button class="close-chat" onclick="fecharChat()">×</button>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-actions" id="chat-actions">
+      <button class="chat-btn choice-btn" onclick="escolherConta('fretebras')">1️⃣ Fretebras – R$179,90</button>
+      <button class="chat-btn choice-btn" onclick="escolherConta('lalamove')">2️⃣ Lalamove – R$189,90</button>
+    </div>
+  </div>
+
+  <script>
+    // Carrossel de depoimentos
+    document.addEventListener("DOMContentLoaded", () => {
+      const carousel = document.getElementById("carousel-inner");
+      const total = carousel.children.length;
+      let index = 0;
+
+      function nextSlide() {
+        index = (index + 1) % total;
+        carousel.style.transform = `translateX(-${index * 100}%)`;
+      }
+
+      let slideInterval = setInterval(nextSlide, 5000);
+
+      // Pausar no hover (desktop)
+      const carouselContainer = document.querySelector(".carousel");
+      carouselContainer.addEventListener("mouseenter", () => {
+        clearInterval(slideInterval);
+      });
+      carouselContainer.addEventListener("mouseleave", () => {
+        slideInterval = setInterval(nextSlide, 5000);
+      });
+    });
+
+    // Restante do script (chat, etc.)
+    const PIX_EMAIL = "ruamg7540@gmail.com";
+    let estado = "inicio";
+
+    function adicionarMensagem(texto, remetente = "bot") {
+      const chatBody = document.getElementById("chat-body");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = `message ${remetente}`;
+      msgDiv.innerText = texto;
+      chatBody.appendChild(msgDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // ✅ FUNÇÃO ATUALIZADA: Copiar Pix que funciona em QUALQUER lugar
+    function adicionarMensagemComBotao(texto, email) {
+      const chatBody = document.getElementById("chat-body");
+      const container = document.createElement("div");
+      container.style.alignSelf = "flex-start";
+      container.style.maxWidth = "85%";
+
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "message bot";
+      msgDiv.innerText = texto;
+
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "copy-pix-btn";
+      copyBtn.innerText = "📋 Copiar Pix";
+      copyBtn.onclick = () => {
+        // Método compatível com file:// (funciona offline)
+        const textarea = document.createElement("textarea");
+        textarea.value = email;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "absolute";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          const sucesso = document.execCommand("copy");
+          if (sucesso) {
+            copyBtn.innerText = "✅ Copiado!";
+            setTimeout(() => copyBtn.innerText = "📋 Copiar Pix", 2000);
+          } else {
+            alert("Copie manualmente: " + email);
+          }
+        } catch (err) {
+          alert("Copie manualmente: " + email);
+        }
+        document.body.removeChild(textarea);
+      };
+
+      container.appendChild(msgDiv);
+      container.appendChild(copyBtn);
+      chatBody.appendChild(container);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function mostrarCamposPosPagamento() {
+      const actions = document.getElementById("chat-actions");
+      actions.innerHTML = `
+        <input type="file" id="comprovante-input" accept="image/*" style="display:none;" />
+        <button class="chat-btn upload-btn" onclick="document.getElementById('comprovante-input').click()">
+          📎 Enviar Foto do Comprovante
+        </button>
+        <div class="contact-input">
+          <input type="text" id="contato-input" placeholder="Seu WhatsApp ou Gmail" />
+          <button onclick="enviarContato()">Enviar</button>
+        </div>
+      `;
+
+      document.getElementById('comprovante-input').addEventListener('change', function(e) {
+        if (e.target.files.length > 0) {
+          adicionarMensagem("📎 Comprovante anexado!", "user");
+          adicionarMensagem("✅ Ótimo! Assim que confirmarmos o pagamento, enviaremos os dados de acesso no seu contato informado.", "bot");
+          this.value = '';
+        }
+      });
+    }
+
+    function abrirChat() {
+      document.getElementById("chat").style.display = "flex";
+      if (estado === "inicio") {
+        adicionarMensagem("Olá! 👋 Bem-vindo à Contas Fretes!");
+        adicionarMensagem("Escolha abaixo qual conta você deseja comprar:");
+      }
+    }
+
+    function fecharChat() {
+      document.getElementById("chat").style.display = "none";
+    }
+
+    function escolherConta(tipo) {
+      if (estado !== "inicio") return;
+      estado = "aguardando_contato";
+
+      if (tipo === "fretebras") {
+        adicionarMensagem("Você escolheu: Fretebras – R$179,90", "user");
+        setTimeout(() => {
+          adicionarMensagem("Ótimo! Sua conta é compartilhada para empresas.");
+          const texto = `📲 Pague com Pix (e-mail):\n${PIX_EMAIL}\n\nValor exato: R$179,90`;
+          adicionarMensagemComBotao(texto, PIX_EMAIL);
+          adicionarMensagem("Após o pagamento, envie o comprovante usando o botão abaixo!");
+          adicionarMensagem("Nos envie seu Gmail ou número de WhatsApp para enviarmos os dados de acesso. Muito obrigado!");
+          mostrarCamposPosPagamento();
+        }, 500);
+      } else if (tipo === "lalamove") {
+        adicionarMensagem("Você escolheu: Lalamove – R$189,90", "user");
+        setTimeout(() => {
+          adicionarMensagem("Excelente! Sua conta é para freteiro.");
+          const texto = `📲 Pague com Pix (e-mail):\n${PIX_EMAIL}\n\nValor exato: R$189,90`;
+          adicionarMensagemComBotao(texto, PIX_EMAIL);
+          adicionarMensagem("Após o pagamento, envie o comprovante usando o botão abaixo!");
+          adicionarMensagem("Nos envie seu Gmail ou número de WhatsApp para enviarmos os dados de acesso. Muito obrigado!");
+          mostrarCamposPosPagamento();
+        }, 500);
+      }
+    }
+
+    function enviarContato() {
+      const input = document.getElementById("contato-input");
+      const valor = input.value.trim();
+      if (!valor) {
+        alert("Por favor, digite seu WhatsApp ou Gmail.");
+        return;
+      }
+      adicionarMensagem(valor, "user");
+      adicionarMensagem("✅ Contato recebido! Agora envie o comprovante do pagamento para finalizar.", "bot");
+      input.value = "";
+    }
+
+    document.addEventListener("click", (e) => {
+      const chat = document.getElementById("chat");
+      const openBtn = document.querySelector(".open-chat");
+      if (chat.style.display === "flex" && !chat.contains(e.target) && e.target !== openBtn) {
+        fecharChat();
+      }
+    });
+  </script>
+
+</body>
+</html>
