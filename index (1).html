@@ -1,474 +1,653 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Contas Fretes - Contas para Fretebras e Lalamove</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    body {
-      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
-      color: white;
-      padding: 20px;
-    }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: rgba(0, 0, 0, 0.75);
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 0 25px rgba(0,0,0,0.6);
-    }
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
-      color: #ffcc00;
-      text-shadow: 0 0 8px rgba(255,204,0,0.6);
-    }
-    .sales-counter {
-      text-align: center;
-      font-size: 1.3em;
-      margin: 15px 0;
-      color: #4CAF50;
-      font-weight: bold;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Turbo Pro - Dispare Anúncios na OLX</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    .chat-call {
-      background: #ffcc00;
-      color: #000;
-      padding: 12px;
-      border-radius: 10px;
-      font-weight: bold;
-      text-align: center;
-      margin: 20px 0;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(255,204,0,0.7); }
-      70% { box-shadow: 0 0 0 12px rgba(255,204,0,0); }
-      100% { box-shadow: 0 0 0 0 rgba(255,204,0,0); }
-    }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
 
-    .plans {
-      display: flex;
-      justify-content: space-around;
-      margin: 25px 0;
-      flex-wrap: wrap;
-    }
-    .plan {
-      background: #2c2c2c;
-      padding: 20px;
-      border-radius: 10px;
-      width: 45%;
-      text-align: center;
-      margin: 10px 0;
-    }
-    .plan h3 {
-      color: #ffcc00;
-      margin-bottom: 10px;
-    }
-    .plan .price {
-      font-size: 1.4em;
-      color: #4CAF50;
-      font-weight: bold;
-    }
+        /* Header estilo OLX */
+        header {
+            background: linear-gradient(90deg, #6E0AD6 0%, #00A8E1 100%);
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
 
-    /* Carrossel de Depoimentos */
-    .testimonials {
-      margin: 30px 0;
-    }
-    .testimonials h2 {
-      text-align: center;
-      margin-bottom: 15px;
-      color: #ffcc00;
-    }
-    .carousel {
-      position: relative;
-      max-width: 600px;
-      margin: 0 auto;
-      overflow: hidden;
-      border-radius: 10px;
-    }
-    .carousel-inner {
-      display: flex;
-      transition: transform 0.5s ease-in-out;
-    }
-    .testimonial {
-      min-width: 100%;
-      padding: 20px;
-      background: #2c2c2c;
-      text-align: center;
-      font-style: italic;
-    }
-    .testimonial .name {
-      display: block;
-      margin-top: 10px;
-      font-weight: bold;
-      color: #ffcc00;
-    }
+        .logo {
+            font-size: 48px;
+            font-weight: 900;
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
 
-    /* Chat */
-    .open-chat {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #ffcc00;
-      color: #000;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 0 15px rgba(0,0,0,0.7);
-      font-size: 24px;
-      z-index: 1000;
-    }
-    .chat {
-      position: fixed;
-      bottom: 90px;
-      right: 20px;
-      width: 320px;
-      background: #1e1e1e;
-      border-radius: 12px;
-      box-shadow: 0 0 20px rgba(0,0,0,0.8);
-      display: none;
-      flex-direction: column;
-      z-index: 999;
-    }
-    .chat-header {
-      background: #ffcc00;
-      color: #000;
-      padding: 12px;
-      border-radius: 12px 12px 0 0;
-      font-weight: bold;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .close-chat {
-      background: none;
-      border: none;
-      font-size: 18px;
-      cursor: pointer;
-      color: #000;
-    }
-    .chat-body {
-      padding: 12px;
-      max-height: 250px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-    }
-    .message {
-      max-width: 85%;
-      padding: 10px;
-      margin: 6px 0;
-      border-radius: 10px;
-      word-wrap: break-word;
-    }
-    .bot {
-      background: #333;
-      align-self: flex-start;
-    }
-    .user {
-      background: #007bff;
-      align-self: flex-end;
-      color: white;
-    }
+        .logo span:nth-child(1) { color: #FFFFFF; }
+        .logo span:nth-child(2) { color: #BEC100; }
+        .logo span:nth-child(3) { color: #FF8100; }
 
-    .chat-actions {
-      padding: 12px;
-      background: #2c2c2c;
-      border-radius: 0 0 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .chat-btn {
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-    }
-    .upload-btn {
-      background: #4CAF50;
-      color: white;
-    }
-    .choice-btn {
-      background: #2196F3;
-      color: white;
-    }
-    .contact-input {
-      display: flex;
-      gap: 8px;
-    }
-    .contact-input input {
-      flex: 1;
-      padding: 8px;
-      border-radius: 6px;
-      border: none;
-      outline: none;
-    }
-    .contact-input button {
-      padding: 8px 12px;
-      background: #ff9800;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-    }
+        .tagline {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            margin-top: 10px;
+        }
 
-    .copy-pix-btn {
-      background: #4CAF50;
-      color: white;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 5px;
-      cursor: pointer;
-      margin-top: 5px;
-      font-size: 0.9em;
-    }
+        /* Container principal */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
 
-    #comprovante-input {
-      display: none;
-    }
-  </style>
+        /* Carrossel */
+        .carousel-container {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .carousel {
+            position: relative;
+            height: 80px;
+            overflow: hidden;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            font-size: 20px;
+            font-weight: bold;
+            color: #6E0AD6;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 5px solid #00A8E1;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+        .location-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        /* Imagem do produto */
+        .product-image {
+            width: 100%;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .image-status {
+            background: #4CAF50;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Conteúdo do anúncio */
+        .ad-content {
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .ad-title {
+            font-size: 28px;
+            color: #6E0AD6;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .ad-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .ad-description h3 {
+            color: #00A8E1;
+            margin: 15px 0 10px 0;
+        }
+
+        /* Botões de ação */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-olx {
+            background: linear-gradient(90deg, #6E0AD6 0%, #00A8E1 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(110, 10, 214, 0.3);
+        }
+
+        .btn-olx:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(110, 10, 214, 0.4);
+        }
+
+        .whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Botão flutuante */
+        .chat-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #6E0AD6 0%, #00A8E1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(110, 10, 214, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(110, 10, 214, 0); }
+        }
+
+        .chat-icon {
+            font-size: 35px;
+            color: white;
+        }
+
+        /* Modal de planos */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .modal h2 {
+            color: #6E0AD6;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .plan {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #6E0AD6;
+        }
+
+        .plan:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .plan.promo {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-left-color: #FF8100;
+            position: relative;
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #FF8100;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .plan-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6E0AD6;
+            margin-bottom: 10px;
+        }
+
+        .plan-details {
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Modal PIX */
+        .pix-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pix-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .pix-loading {
+            font-size: 50px;
+            margin-bottom: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .pix-key {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 20px 0;
+            word-break: break-all;
+            border: 2px dashed #6E0AD6;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .copy-button {
+            background: #6E0AD6;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .copy-button:hover {
+            background: #5a0ab8;
+        }
+
+        .copy-button.copied {
+            background: #4CAF50;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
 </head>
 <body>
-
-  <div class="container">
-    <h1>🚛 Contas Fretes</h1>
-    <div class="sales-counter">✅ <strong>53 contas alugadas</strong></div>
-    <div>🟢 <strong>3 contas Fretebras disponíveis</strong> | 🔵 <strong>2 contas Lalamove disponíveis</strong></div>
-    <div class="chat-call">💬 <strong>COMPRE AQUI NO CHAT!</strong> — Clique no ícone 💬 no canto inferior direito!</div>
-
-    <div class="plans">
-      <div class="plan">
-        <h3>Fretebras</h3>
-        <div class="price">R$ 179,90</div>
-        <p>Valor mensal</p>
-        <p>Conta compartilhada para empresas</p>
-      </div>
-      <div class="plan">
-        <h3>Lalamove</h3>
-        <div class="price">R$ 189,90</div>
-        <p>Valor mensal</p>
-        <p>Conta para freteiro</p>
-      </div>
-    </div>
-
-    <!-- Carrossel de Depoimentos -->
-    <div class="testimonials">
-      <h2>💬 Depoimentos de Clientes</h2>
-      <div class="carousel">
-        <div class="carousel-inner" id="carousel-inner">
-          <div class="testimonial">
-            Comprei a conta Fretebras e em 10 minutos já tava rodando! Valeu demais!
-            <span class="name">— Rafael, SP</span>
-          </div>
-          <div class="testimonial">
-            Conta Lalamove funcionando perfeitamente. Já fechei 5 fretes hoje!
-            <span class="name">— Juliana, RJ</span>
-          </div>
-          <div class="testimonial">
-            Atendimento rápido e conta liberada na hora. Recomendo!
-            <span class="name">— Marcos, MG</span>
-          </div>
-          <div class="testimonial">
-            Empresa aprovou a conta compartilhada. Tudo certo com o financeiro!
-            <span class="name">— Diego, PR</span>
-          </div>
+    <header>
+        <div class="logo">
+            <span>B</span><span>O</span><span>T</span> <span>T</span><span>U</span><span>R</span><span>B</span><span>O</span> <span>P</span><span>R</span><span>O</span>
         </div>
-      </div>
-    </div>
-  </div>
+        <div class="tagline">Dispare seus anúncios na OLX automaticamente!</div>
+    </header>
 
-  <div class="open-chat" onclick="abrirChat()">💬</div>
-
-  <div class="chat" id="chat">
-    <div class="chat-header">
-      Contas Fretes - Suporte
-      <button class="close-chat" onclick="fecharChat()">×</button>
-    </div>
-    <div class="chat-body" id="chat-body"></div>
-    <div class="chat-actions" id="chat-actions">
-      <button class="chat-btn choice-btn" onclick="escolherConta('fretebras')">1️⃣ Fretebras – R$179,90</button>
-      <button class="chat-btn choice-btn" onclick="escolherConta('lalamove')">2️⃣ Lalamove – R$189,90</button>
-    </div>
-  </div>
-
-  <script>
-    // Carrossel de depoimentos
-    document.addEventListener("DOMContentLoaded", () => {
-      const carousel = document.getElementById("carousel-inner");
-      const total = carousel.children.length;
-      let index = 0;
-
-      function nextSlide() {
-        index = (index + 1) % total;
-        carousel.style.transform = `translateX(-${index * 100}%)`;
-      }
-
-      let slideInterval = setInterval(nextSlide, 5000);
-
-      // Pausar no hover (desktop)
-      const carouselContainer = document.querySelector(".carousel");
-      carouselContainer.addEventListener("mouseenter", () => {
-        clearInterval(slideInterval);
-      });
-      carouselContainer.addEventListener("mouseleave", () => {
-        slideInterval = setInterval(nextSlide, 5000);
-      });
-    });
-
-    // Restante do script (chat, etc.)
-    const PIX_EMAIL = "ruamg7540@gmail.com";
-    let estado = "inicio";
-
-    function adicionarMensagem(texto, remetente = "bot") {
-      const chatBody = document.getElementById("chat-body");
-      const msgDiv = document.createElement("div");
-      msgDiv.className = `message ${remetente}`;
-      msgDiv.innerText = texto;
-      chatBody.appendChild(msgDiv);
-      chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    // ✅ FUNÇÃO ATUALIZADA: Copiar Pix que funciona em QUALQUER lugar
-    function adicionarMensagemComBotao(texto, email) {
-      const chatBody = document.getElementById("chat-body");
-      const container = document.createElement("div");
-      container.style.alignSelf = "flex-start";
-      container.style.maxWidth = "85%";
-
-      const msgDiv = document.createElement("div");
-      msgDiv.className = "message bot";
-      msgDiv.innerText = texto;
-
-      const copyBtn = document.createElement("button");
-      copyBtn.className = "copy-pix-btn";
-      copyBtn.innerText = "📋 Copiar Pix";
-      copyBtn.onclick = () => {
-        // Método compatível com file:// (funciona offline)
-        const textarea = document.createElement("textarea");
-        textarea.value = email;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "absolute";
-        textarea.style.left = "-9999px";
-        document.body.appendChild(textarea);
-        textarea.select();
-        try {
-          const sucesso = document.execCommand("copy");
-          if (sucesso) {
-            copyBtn.innerText = "✅ Copiado!";
-            setTimeout(() => copyBtn.innerText = "📋 Copiar Pix", 2000);
-          } else {
-            alert("Copie manualmente: " + email);
-          }
-        } catch (err) {
-          alert("Copie manualmente: " + email);
-        }
-        document.body.removeChild(textarea);
-      };
-
-      container.appendChild(msgDiv);
-      container.appendChild(copyBtn);
-      chatBody.appendChild(container);
-      chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    function mostrarCamposPosPagamento() {
-      const actions = document.getElementById("chat-actions");
-      actions.innerHTML = `
-        <input type="file" id="comprovante-input" accept="image/*" style="display:none;" />
-        <button class="chat-btn upload-btn" onclick="document.getElementById('comprovante-input').click()">
-          📎 Enviar Foto do Comprovante
-        </button>
-        <div class="contact-input">
-          <input type="text" id="contato-input" placeholder="Seu WhatsApp ou Gmail" />
-          <button onclick="enviarContato()">Enviar</button>
+    <div class="container">
+        <!-- Carrossel de Localizações -->
+        <div class="carousel-container">
+            <h2 style="color: #6E0AD6; margin-bottom: 20px;">🚚 Anúncio Aparecerá em:</h2>
+            <div class="carousel" id="carousel">
+                <!-- Items serão inseridos via JavaScript -->
+            </div>
         </div>
-      `;
 
-      document.getElementById('comprovante-input').addEventListener('change', function(e) {
-        if (e.target.files.length > 0) {
-          adicionarMensagem("📎 Comprovante anexado!", "user");
-          adicionarMensagem("✅ Ótimo! Assim que confirmarmos o pagamento, enviaremos os dados de acesso no seu contato informado.", "bot");
-          this.value = '';
+        <!-- Imagem do Produto -->
+        <div>
+            <img src="https://i.imgur.com/your-image.jpg" alt="Caminhão de Frete" class="product-image" id="mainImage">
+            <div class="image-status">✅ Imagem carregada com sucesso</div>
+        </div>
+
+        <!-- Conteúdo do Anúncio -->
+        <div class="ad-content">
+            <h1 class="ad-title">🚛 Fretes para toda Manaus</h1>
+            <p style="font-size: 20px; color: #00A8E1; font-weight: 600; margin-bottom: 20px;">
+                Rapidez, segurança e compromisso em cada entrega!
+            </p>
+
+            <div class="ad-description">
+                <h3>📦 Fretes e Transportes para toda Manaus</h3>
+                <p><strong>Mudanças | Entregas | Viagens</strong></p>
+                <p>Segurança, agilidade e compromisso em cada frete</p>
+                
+                <h3>✨ Por que nos escolher?</h3>
+                <p>• Atendimento rápido e pontual<br>
+                   • Profissionais experientes<br>
+                   • Preços competitivos<br>
+                   • Cobertura para toda Manaus e região</p>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="action-buttons">
+                <a href="https://am.olx.com.br/regiao-de-manaus/servicos/fretes-para-toda-manaus-rapidez-seguranca-e-compromisso-em-cada-entrega-1492733587?utm_medium=shared_link&utm_source=direct" 
+                   class="btn-olx" target="_blank">
+                    👁️ Ver publicação na OLX
+                </a>
+                
+                <a href="https://wa.me/5592986464934" class="whatsapp">
+                    📱 WhatsApp: (92) 98646-4934
+                </a>
+            </div>
+            
+            <p style="text-align: center; margin-top: 15px; color: #666;">
+                Atendimento rápido para toda Manaus e região
+            </p>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante de Chat -->
+    <div class="chat-button" onclick="openPlans()">
+        <div class="chat-icon">💬</div>
+    </div>
+
+    <!-- Modal de Planos -->
+    <div class="modal" id="plansModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePlans()">&times;</span>
+            <h2>💰 Escolha seu Plano</h2>
+            
+            <div class="plan" onclick="generatePIX('40.00', '1 postagem por dia durante 15 dias')">
+                <div class="plan-price">R$ 40,00</div>
+                <div class="plan-details">1 postagem por dia<br>durante 15 dias</div>
+            </div>
+
+            <div class="plan" onclick="generatePIX('55.00', '2 postagens por dia durante 30 dias')">
+                <div class="plan-price">R$ 55,00</div>
+                <div class="plan-details">2 postagens por dia<br>durante 30 dias</div>
+            </div>
+
+            <div class="plan" onclick="generatePIX('70.00', '3 postagens por dia durante 30 dias')">
+                <div class="plan-price">R$ 70,00</div>
+                <div class="plan-details">3 postagens por dia<br>durante 30 dias</div>
+            </div>
+
+            <div class="plan" onclick="generatePIX('197.00', '8 postagens por dia durante 30 dias')">
+                <div class="plan-price">R$ 197,00</div>
+                <div class="plan-details">8 postagens por dia<br>durante 30 dias</div>
+            </div>
+
+            <div class="plan promo" onclick="generatePIX('347.00', '15 postagens por dia durante 2 meses - SUPER PROMOÇÃO!')">
+                <span class="plan-badge">SUPER PROMO!</span>
+                <div class="plan-price">R$ 347,00</div>
+                <div class="plan-details">15 postagens por dia<br>durante 2 meses</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal PIX -->
+    <div class="pix-modal" id="pixModal">
+        <div class="pix-content">
+            <div class="pix-loading" id="pixLoading">🔄</div>
+            <h2 id="pixTitle">Gerando chave PIX...</h2>
+            <div id="pixContent" style="display: none;">
+                <p style="margin-bottom: 15px;">Chave PIX gerada com sucesso!</p>
+                <div class="pix-key" id="pixKey">00020126580014BR.GOV.BCB.PIX01363f4ec78e-28f8-4aa0-abd3-a36824fb13d85204000053039865802BR5922Kayky Pacheco da Silva6009SAO PAULO621405106mT9r83tKf6304BECD</div>
+                <button class="copy-button" id="copyBtn" onclick="copyPIX()">📋 Copiar Chave PIX</button>
+                <p style="margin-top: 20px; color: #666; font-size: 14px;">
+                    Após o pagamento, envie o comprovante pelo WhatsApp
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Bot Turbo Pro - Todos os direitos reservados</p>
+        <p style="margin-top: 10px;">🚀 Potencialize suas vendas na OLX!</p>
+    </footer>
+
+    <script>
+        // Chave PIX fixa
+        const PIX_KEY = "00020126580014BR.GOV.BCB.PIX01363f4ec78e-28f8-4aa0-abd3-a36824fb13d85204000053039865802BR5922Kayky Pacheco da Silva6009SAO PAULO621405106mT9r83tKf6304BECD";
+
+        // Lista de localizações
+        const locations = [
+            "Manaus - Aleixo – 69083-350",
+            "Manaus – Aleixo – 69060-201",
+            "Manaus – Redenção – 69049-640",
+            "Manaus – Petrópolis – 69067-110",
+            "Manaus – Parque 10 de Novembro – 69054-220",
+            "Manaus – Planalto – 69044-480",
+            "Manaus – Cidade Nova – 69093-400",
+            "Manaus – Cidade Nova – 69090-350",
+            "Manaus – Parque 10 de Novembro – 69054-020",
+            "Manaus – Flores – 69028-301",
+            "Manaus – Cidade Nova – 69090-000",
+            "Manaus – Compensa – 69036-360",
+            "Manaus – Flores – 69028-400",
+            "Manaus – Raiz – 69068-290",
+            "Manaus – Planalto – 69038-730",
+            "Manaus – Adrianópolis – 69057-650",
+            "Manaus – Japiim – 69077-020",
+            "Manaus – Cidade Nova – 69090-550",
+            "Manaus – Dom Pedro – 69040-610",
+            "Manaus – Alvorada – 69048-610",
+            "Manaus – Compensa – 69035-791",
+            "Manaus – Parque 10 de Novembro – 69054-370",
+            "Manaus – Adrianópolis – 69057-550",
+            "Manaus – Cidade Nova – 69099-121",
+            "Manaus – Petrópolis – 69067-482",
+            "Manaus – Aleixo – 69060-096",
+            "Manaus – Cidade Nova – 69099-010",
+            "Manaus – Alvorada – 69042-130",
+            "Manaus – Redenção – 69049-170",
+            "Manaus – Parque 10 de Novembro – 69055-740",
+            "Manaus – Alvorada – 69043-110",
+            "Manaus – Cidade Nova – 69098-321",
+            "Manaus – Cidade Nova – 69097-165",
+            "Manaus – São José Operário – 69086-400",
+            "Manaus – Colônia Santo Antônio – 69093-263",
+            "Manaus – Chapada – 69050-590",
+            "Manaus – Cidade Nova – 69095-504",
+            "Manaus – Cidade Nova – 69099-421",
+            "Manaus – Mazeninho – 69075-301",
+            "Manaus – Cidade Nova – 69097-272",
+            "Manaus – São José Operário – 69086-020",
+            "Manaus – Dom Pedro – 69040-080",
+            "Manaus – Lírio do Vale – 69038-280",
+            "Manaus – Colônia Santo Antônio – 69093-381",
+            "Manaus – Cidade Nova – 69097-010"
+        ];
+
+        // Carrossel
+        let currentIndex = 0;
+        const carousel = document.getElementById('carousel');
+
+        // Criar items do carrossel
+        locations.forEach((loc, index) => {
+            const item = document.createElement('div');
+            item.className = 'carousel-item' + (index === 0 ? ' active' : '');
+            item.innerHTML = `<span class="location-icon">📍</span> ${loc}`;
+            carousel.appendChild(item);
+        });
+
+        // Mudar carrossel automaticamente
+        function changeCarousel() {
+            const items = document.querySelectorAll('.carousel-item');
+            items[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % locations.length;
+            items[currentIndex].classList.add('active');
         }
-      });
-    }
 
-    function abrirChat() {
-      document.getElementById("chat").style.display = "flex";
-      if (estado === "inicio") {
-        adicionarMensagem("Olá! 👋 Bem-vindo à Contas Fretes!");
-        adicionarMensagem("Escolha abaixo qual conta você deseja comprar:");
-      }
-    }
+        setInterval(changeCarousel, 3000); // Muda a cada 3 segundos
 
-    function fecharChat() {
-      document.getElementById("chat").style.display = "none";
-    }
+        // Modal de Planos
+        function openPlans() {
+            document.getElementById('plansModal').style.display = 'flex';
+        }
 
-    function escolherConta(tipo) {
-      if (estado !== "inicio") return;
-      estado = "aguardando_contato";
+        function closePlans() {
+            document.getElementById('plansModal').style.display = 'none';
+        }
 
-      if (tipo === "fretebras") {
-        adicionarMensagem("Você escolheu: Fretebras – R$179,90", "user");
-        setTimeout(() => {
-          adicionarMensagem("Ótimo! Sua conta é compartilhada para empresas.");
-          const texto = `📲 Pague com Pix (e-mail):\n${PIX_EMAIL}\n\nValor exato: R$179,90`;
-          adicionarMensagemComBotao(texto, PIX_EMAIL);
-          adicionarMensagem("Após o pagamento, envie o comprovante usando o botão abaixo!");
-          adicionarMensagem("Nos envie seu Gmail ou número de WhatsApp para enviarmos os dados de acesso. Muito obrigado!");
-          mostrarCamposPosPagamento();
-        }, 500);
-      } else if (tipo === "lalamove") {
-        adicionarMensagem("Você escolheu: Lalamove – R$189,90", "user");
-        setTimeout(() => {
-          adicionarMensagem("Excelente! Sua conta é para freteiro.");
-          const texto = `📲 Pague com Pix (e-mail):\n${PIX_EMAIL}\n\nValor exato: R$189,90`;
-          adicionarMensagemComBotao(texto, PIX_EMAIL);
-          adicionarMensagem("Após o pagamento, envie o comprovante usando o botão abaixo!");
-          adicionarMensagem("Nos envie seu Gmail ou número de WhatsApp para enviarmos os dados de acesso. Muito obrigado!");
-          mostrarCamposPosPagamento();
-        }, 500);
-      }
-    }
+        // Gerar PIX
+        function generatePIX(price, plan) {
+            closePlans();
+            const pixModal = document.getElementById('pixModal');
+            const pixLoading = document.getElementById('pixLoading');
+            const pixTitle = document.getElementById('pixTitle');
+            const pixContent = document.getElementById('pixContent');
+            const pixKey = document.getElementById('pixKey');
 
-    function enviarContato() {
-      const input = document.getElementById("contato-input");
-      const valor = input.value.trim();
-      if (!valor) {
-        alert("Por favor, digite seu WhatsApp ou Gmail.");
-        return;
-      }
-      adicionarMensagem(valor, "user");
-      adicionarMensagem("✅ Contato recebido! Agora envie o comprovante do pagamento para finalizar.", "bot");
-      input.value = "";
-    }
+            pixModal.style.display = 'flex';
+            pixLoading.style.display = 'block';
+            pixTitle.textContent = 'Gerando chave PIX...';
+            pixContent.style.display = 'none';
 
-    document.addEventListener("click", (e) => {
-      const chat = document.getElementById("chat");
-      const openBtn = document.querySelector(".open-chat");
-      if (chat.style.display === "flex" && !chat.contains(e.target) && e.target !== openBtn) {
-        fecharChat();
-      }
-    });
-  </script>
+            // Simular geração de PIX
+            setTimeout(() => {
+                pixLoading.style.display = 'none';
+                pixTitle.textContent = `Pagamento: R$ ${price}`;
+                pixContent.style.display = 'block';
+                
+                // Usar a chave PIX fixa
+                pixKey.textContent = PIX_KEY;
+                
+                // Resetar botão de copiar
+                const copyBtn = document.getElementById('copyBtn');
+                copyBtn.textContent = '📋 Copiar Chave PIX';
+                copyBtn.classList.remove('copied');
+            }, 2000);
+        }
 
+        // Copiar PIX
+        function copyPIX() {
+            const pixKey = document.getElementById('pixKey').textContent;
+            navigator.clipboard.writeText(pixKey).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                copyBtn.textContent = '✅ Copiado!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.textContent = '📋 Copiar Chave PIX';
+                    copyBtn.classList.remove('copied');
+                }, 3000);
+            });
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            const plansModal = document.getElementById('plansModal');
+            const pixModal = document.getElementById('pixModal');
+            if (event.target === plansModal) {
+                closePlans();
+            }
+            if (event.target === pixModal) {
+                pixModal.style.display = 'none';
+            }
+        }
+
+        // Substituir imagem pela URL correta quando disponível
+        window.onload = function() {
+            // Aqui você pode substituir pela URL real da imagem
+            const img = document.getElementById('mainImage');
+            // img.src = 'sua-imagem-aqui.jpg';
+        }
+    </script>
 </body>
 </html>
